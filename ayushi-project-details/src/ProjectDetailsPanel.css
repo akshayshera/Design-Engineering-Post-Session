@@ -1,0 +1,272 @@
+.pd-panel,
+.pd-panel * {
+  box-sizing: border-box;
+}
+
+.pd-panel {
+  width: var(--component-projectDetails-panel-width);
+  min-height: var(--component-projectDetails-panel-minHeight);
+  background: var(--component-projectDetails-panel-background);
+  border-left: var(--semantic-dimension-border-width-default) solid var(--component-projectDetails-panel-border-color);
+  border-right: var(--semantic-dimension-border-width-default) solid var(--component-projectDetails-panel-border-color);
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-dimension-space-none);
+  font-family: var(--semantic-typography-font-family-body);
+}
+
+.pd-section {
+  padding-inline: var(--component-projectDetails-panel-padding-inline);
+}
+
+.pd-section--status {
+  padding-top: var(--component-projectDetails-panel-padding-blockStart);
+  padding-bottom: var(--semantic-dimension-space-7);
+  border-bottom: var(--semantic-dimension-border-width-default) solid var(--component-projectDetails-panel-border-color);
+}
+
+.pd-section--bookmarks {
+  padding-block: var(--semantic-dimension-space-7);
+  border-bottom: var(--semantic-dimension-border-width-default) solid var(--component-projectDetails-panel-border-color);
+}
+
+.pd-section--body {
+  padding-top: var(--semantic-dimension-space-7);
+  padding-bottom: var(--component-projectDetails-section-gap);
+  display: grid;
+  gap: var(--component-projectDetails-section-gap);
+}
+
+.pd-title {
+  margin: var(--semantic-dimension-space-none);
+  color: var(--component-projectDetails-title-color);
+  font-size: var(--component-projectDetails-title-size);
+  font-weight: var(--component-projectDetails-title-weight);
+  line-height: var(--component-projectDetails-title-lineHeight);
+}
+
+.pd-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-dimension-space-3);
+}
+
+.pd-status-row,
+.pd-head-row,
+.pd-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--semantic-dimension-space-4);
+}
+
+.pd-badge {
+  border: var(--semantic-dimension-border-width-default) solid transparent;
+  border-radius: var(--semantic-dimension-radius-sm);
+  padding: var(--semantic-dimension-space-2) var(--semantic-dimension-space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--semantic-dimension-space-2);
+  font-size: var(--semantic-typography-font-size-sm);
+  line-height: var(--semantic-typography-lineHeight-sm);
+  font-weight: var(--semantic-typography-font-weight-medium);
+}
+
+.pd-badge__dot {
+  width: var(--semantic-dimension-space-2);
+  height: var(--semantic-dimension-space-2);
+  border-radius: var(--semantic-dimension-radius-pill);
+  background: currentColor;
+}
+
+.pd-badge--success {
+  background: var(--component-projectDetails-badge-background-success);
+  color: var(--component-projectDetails-badge-text-success);
+}
+
+.pd-badge--warning {
+  background: var(--component-projectDetails-badge-background-warning);
+  color: var(--component-projectDetails-badge-text-warning);
+}
+
+.pd-badge--info {
+  background: var(--component-projectDetails-badge-background-info);
+  color: var(--component-projectDetails-badge-text-info);
+}
+
+.pd-badge--default {
+  background: var(--component-projectDetails-badge-background-default);
+  color: var(--component-projectDetails-badge-text-default);
+}
+
+.pd-percent {
+  margin: var(--semantic-dimension-space-none);
+  color: var(--component-projectDetails-status-text-color);
+  font-size: var(--semantic-typography-font-size-xs);
+  line-height: var(--semantic-typography-lineHeight-xs);
+  font-weight: var(--semantic-typography-font-weight-medium);
+}
+
+.pd-progress {
+  width: 100%;
+  height: var(--component-projectDetails-progress-height);
+  background: var(--component-projectDetails-progress-track-background);
+  border-radius: var(--semantic-dimension-radius-pill);
+  position: relative;
+}
+
+.pd-progress__fill {
+  width: calc(var(--pd-progress-percent, 0) * 1%);
+  height: 100%;
+  background: var(--component-projectDetails-progress-fill-background);
+  border-radius: var(--semantic-dimension-radius-pill);
+}
+
+.pd-progress__knob {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--pd-progress-percent, 0) * 1%);
+  width: var(--component-projectDetails-progress-knob-size);
+  height: var(--component-projectDetails-progress-knob-size);
+  border-radius: var(--semantic-dimension-radius-pill);
+  background: var(--component-projectDetails-progress-fill-background);
+  transform: translate(-50%, -50%);
+}
+
+.pd-date-row {
+  justify-content: flex-start;
+  gap: var(--semantic-dimension-space-6);
+}
+
+.pd-date {
+  display: inline-flex;
+  gap: var(--semantic-dimension-space-2);
+  font-size: var(--semantic-typography-font-size-xs);
+  line-height: var(--semantic-typography-lineHeight-xs);
+}
+
+.pd-date__label {
+  color: var(--semantic-color-content-tertiary);
+  font-weight: var(--semantic-typography-font-weight-regular);
+}
+
+.pd-date__value {
+  color: var(--semantic-color-content-primary);
+  font-weight: var(--semantic-typography-font-weight-medium);
+}
+
+.pd-icon-button {
+  border: var(--semantic-dimension-border-width-default) solid transparent;
+  border-radius: var(--semantic-dimension-radius-md);
+  padding: var(--semantic-dimension-space-2);
+  background: transparent;
+  color: var(--component-projectDetails-iconButton-color-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pd-icon-button:hover {
+  background: var(--component-projectDetails-iconButton-background-hover);
+}
+
+.pd-icon-button:active {
+  background: var(--component-projectDetails-iconButton-background-active);
+  color: var(--component-projectDetails-iconButton-color-active);
+}
+
+.pd-icon-button:focus-visible,
+.pd-tab:focus-visible {
+  outline: var(--component-projectDetails-focus-ring-width) solid var(--component-projectDetails-focus-ring-color);
+  outline-offset: var(--semantic-dimension-space-2);
+}
+
+.pd-icon {
+  width: var(--semantic-dimension-space-5);
+  height: var(--semantic-dimension-space-5);
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: var(--semantic-dimension-border-width-default);
+  fill: none;
+}
+
+.pd-bookmark-list {
+  margin: var(--semantic-dimension-space-4) var(--semantic-dimension-space-none) var(--semantic-dimension-space-none);
+  padding: var(--semantic-dimension-space-none);
+  list-style: none;
+  display: grid;
+  gap: var(--semantic-dimension-space-2);
+}
+
+.pd-bookmark-item {
+  border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-surface-border-default);
+  border-radius: var(--semantic-dimension-radius-md);
+  padding: var(--semantic-dimension-space-3) var(--semantic-dimension-space-4);
+  color: var(--semantic-color-content-secondary);
+  font-size: var(--semantic-typography-font-size-sm);
+  line-height: var(--semantic-typography-lineHeight-sm);
+}
+
+.pd-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--semantic-dimension-space-2);
+  border-radius: var(--semantic-dimension-radius-lg);
+  background: var(--component-projectDetails-tabs-background);
+  padding: var(--component-projectDetails-tabs-padding-container);
+}
+
+.pd-tab {
+  border: var(--semantic-dimension-border-width-default) solid transparent;
+  border-radius: var(--component-projectDetails-tabs-trigger-border-radius);
+  background: transparent;
+  color: var(--component-projectDetails-tabs-trigger-text-default);
+  font-size: var(--semantic-typography-font-size-sm);
+  line-height: var(--semantic-typography-lineHeight-sm);
+  font-weight: var(--semantic-typography-font-weight-medium);
+  padding: var(--semantic-dimension-space-2) var(--semantic-dimension-space-3);
+  display: inline-flex;
+  gap: var(--semantic-dimension-space-2);
+  align-items: center;
+}
+
+.pd-tab[aria-selected="true"] {
+  background: var(--component-projectDetails-tabs-trigger-background-active);
+  box-shadow: var(--component-projectDetails-tabs-trigger-shadow-active);
+}
+
+.pd-tab[disabled] {
+  color: var(--semantic-color-content-disabled);
+}
+
+.pd-panel-content {
+  display: grid;
+  gap: var(--semantic-dimension-space-4);
+}
+
+.pd-text-block {
+  display: grid;
+  gap: var(--semantic-dimension-space-3);
+  color: var(--component-projectDetails-body-text-color);
+  font-size: var(--component-projectDetails-body-text-size);
+  line-height: var(--component-projectDetails-body-text-lineHeight);
+}
+
+.pd-text-heading {
+  margin: var(--semantic-dimension-space-none);
+  font-size: var(--semantic-typography-font-size-base);
+  line-height: var(--semantic-typography-lineHeight-sm);
+  font-weight: var(--semantic-typography-font-weight-semibold);
+}
+
+.pd-text-paragraph {
+  margin: var(--semantic-dimension-space-none);
+}
+
+.pd-text-list {
+  margin: var(--semantic-dimension-space-none);
+  padding-left: var(--semantic-dimension-space-6);
+  display: grid;
+  gap: var(--semantic-dimension-space-2);
+}
